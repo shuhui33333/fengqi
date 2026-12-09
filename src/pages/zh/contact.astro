@@ -59,6 +59,7 @@ import Survey from '../../components/Survey.astro'
           <div id="ct-error"   class="ct-err"     aria-live="polite" hidden>出现错误。请发送邮件至 <a href="mailto:info@fengqi-global.com">info@fengqi-global.com</a></div>
         </div>
           </form>
+          <Survey lang="zh" />
         </div>
 
         <!-- Right: offices -->
@@ -96,7 +97,6 @@ import Survey from '../../components/Survey.astro'
       </div>
     </section>
 
-    <Survey lang="zh" />
   </main>
   <Footer lang="zh" />
   <ClientEffects />
@@ -158,6 +158,8 @@ import Survey from '../../components/Survey.astro'
 .ct-form{display:flex;flex-direction:column;gap:20px}
 .ct-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .ct-btn{width:100%;text-align:center;margin-top:8px}
+.ct-btn-loading,.ct-btn[data-loading] .ct-btn-text{display:none}
+.ct-btn[data-loading] .ct-btn-loading{display:inline}
 .offices{grid-template-columns:1fr;gap:1px}
 .office{background:var(--bg-2);padding:24px 24px;transition:background .3s}
 .office:hover{background:var(--bg-3)}

@@ -4,35 +4,71 @@ interface Props {
 }
 
 const { lang = 'en' } = Astro.props
-const title = lang === 'zh' ? '调查问卷' : 'Survey'
-const openLabel = lang === 'zh' ? '在新窗口打开问卷' : 'Open survey in a new tab'
+const zh = lang === 'zh'
+const label = zh ? '调查问卷' : 'Survey'
+const title = zh ? '马来西亚及东盟市场合作意向' : 'Malaysia & ASEAN Market Cooperation'
+const duration = zh ? '约 3 分钟' : 'Chinese-language survey · About 3 minutes'
+const openLabel = zh ? '在新窗口打开问卷' : 'Open survey in a new tab'
 const surveyUrl = 'https://v.wjx.cn/vm/YEMaQAQ.aspx'
 ---
 
-<section class="section survey" id="survey" aria-labelledby="survey-title">
-  <div class="wrap">
-    <div class="survey-content">
-      <h2 class="heading" id="survey-title">{title}</h2>
-      <p><a href={surveyUrl} target="_blank" rel="noopener">{openLabel}</a></p>
+<section class="survey" id="survey" aria-labelledby="survey-title">
+  <div class="label">{label}</div>
+  <h2 class="heading" id="survey-title">{title}</h2>
+  <p class="survey-duration">{duration}</p>
+  <details>
+    <summary class="btn btn--ghost">
+      <span class="survey-start">{zh ? '开始填写' : 'Start survey'}</span>
+      <span class="survey-close">{zh ? '收起问卷' : 'Hide survey'}</span>
+    </summary>
+    <div class="survey-form">
+      <a href={surveyUrl} target="_blank" rel="noopener">{openLabel}</a>
       <iframe src={surveyUrl} title={title} loading="lazy"></iframe>
     </div>
-  </div>
+  </details>
 </section>
 
 <style>
   .survey {
-    background: var(--bg-2);
+    min-width: 0;
+    margin-top: 36px;
+    padding-top: 32px;
     border-top: 1px solid var(--gold-border);
+    scroll-margin-top: 100px;
   }
 
-  .survey-content {
-    max-width: 750px;
-    margin-inline: auto;
+  .heading {
+    margin-bottom: 8px;
+    font-size: var(--t-xl);
+    letter-spacing: 0;
   }
 
-  p { margin: 0 0 20px; }
+  .survey-duration {
+    margin: 0 0 16px;
+    color: var(--text-3);
+  }
+
+  summary {
+    width: fit-content;
+    max-width: 100%;
+    list-style: none;
+    letter-spacing: 0;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible, a:focus-visible {
+    outline: 2px solid var(--gold-dk);
+    outline-offset: 3px;
+  }
+
+  .survey-close, details[open] .survey-start { display: none; }
+  details[open] .survey-close { display: inline; }
+
+  .survey-form { margin-top: 16px; }
 
   a {
+    display: inline-block;
+    margin-bottom: 10px;
     color: var(--gold-dk);
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -41,8 +77,8 @@ const surveyUrl = 'https://v.wjx.cn/vm/YEMaQAQ.aspx'
   iframe {
     display: block;
     width: 100%;
-    height: clamp(420px, 75svh, 760px);
-    border: 1px solid var(--gold-border);
-    background: #fff;
+    height: clamp(440px, 72svh, 680px);
+    border: 1px solid var(--bg-4);
+    background: var(--bg);
   }
 </style>
