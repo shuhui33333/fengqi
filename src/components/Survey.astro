@@ -1,0 +1,48 @@
+---
+interface Props {
+  lang?: 'en' | 'zh'
+}
+
+const { lang = 'en' } = Astro.props
+const title = lang === 'zh' ? '调查问卷' : 'Survey'
+const openLabel = lang === 'zh' ? '在新窗口打开问卷' : 'Open survey in a new tab'
+const surveyUrl = 'https://v.wjx.cn/vm/YEMaQAQ.aspx'
+---
+
+<section class="section survey" id="survey" aria-labelledby="survey-title">
+  <div class="wrap">
+    <div class="survey-content">
+      <h2 class="heading" id="survey-title">{title}</h2>
+      <p><a href={surveyUrl} target="_blank" rel="noopener">{openLabel}</a></p>
+      <iframe src={surveyUrl} title={title} loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  .survey {
+    background: var(--bg-2);
+    border-top: 1px solid var(--gold-border);
+  }
+
+  .survey-content {
+    max-width: 750px;
+    margin-inline: auto;
+  }
+
+  p { margin: 0 0 20px; }
+
+  a {
+    color: var(--gold-dk);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: clamp(420px, 75svh, 760px);
+    border: 1px solid var(--gold-border);
+    background: #fff;
+  }
+</style>
